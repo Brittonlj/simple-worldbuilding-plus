@@ -26,8 +26,10 @@ export class SwpActorSheet extends SimpleActorSheet {
   /* -------------------------------------------- */
 
   /** @inheritdoc */
-  async getData(options) {
-    const context = await super.getData(options);
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options)
+    context.system = this.actor.system  // Note: this.actor for ActorSheetV2
+    context.flags = this.actor.flags     // or this.document for ApplicationV2
 
     // Replace the legacy {{rollFormula}} syntax with core's [[rollFormula]].
     const bioReplaceBraces = context.systemData.biography.replace(this.swbp.rollRegexes.braces, (match, p1, p2, p3, p4) => {
@@ -97,7 +99,7 @@ export class SwpActorSheet extends SimpleActorSheet {
 
     }
 
-    return await TextEditor.enrichHTML(newContent, options);
+    return await foundry.applications.ux.TextEditor.enrichHTML(newContent, options);
   }
 
   /* -------------------------------------------- */
@@ -112,10 +114,10 @@ export class SwpActorSheet extends SimpleActorSheet {
    *
    * @param {MouseEvent} event    The originating left click event
    */
-  _onItemRoll(event) {
-    let button = $(event.currentTarget);
+  #onItemFormulaRoll(event) {
+    const button = event.target.closest(".item-button.rollable");
     const li = button.parents(".item");
-    const item = this.actor.items.get(li.data("itemId"));
+    const item = this.actor.items.get(li?.dataset.itemId);
     // Build our combined roll data using the actor roll data and
     // the specific item's roll data.
     const actorRollData = this.actor.getRollData();

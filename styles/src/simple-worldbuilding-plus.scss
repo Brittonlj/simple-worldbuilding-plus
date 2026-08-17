@@ -3,12 +3,17 @@
 
 .inline-roll-plus,
 .inline-result-plus {
-  background: #DDD;
+  //background: #DDD;
   padding: 1px 4px;
   border: 1px solid #4b4a44;
   border-radius: 2px;
   white-space: nowrap;
   word-break: break-all;
+}
+
+.inline-roll-plus:empty,
+.inline-result-plus:empty {
+  display: none;
 }
 
 .worldbuilding.sheet {
