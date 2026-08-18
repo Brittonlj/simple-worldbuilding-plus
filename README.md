@@ -1,6 +1,7 @@
 # Simple Worldbuilding Plus
 
-![Foundry v11.315](https://img.shields.io/badge/Foundry-v11.315-green) ![Foundry v12](https://img.shields.io/badge/Foundry-v12-yellow)
+**This is a copy of the Simple Worldbuilding Plus module with modifications to make it work with Kaunar De Renard's modifications to the Simple Worldbuilding system [link](https://github.com/kaunar-de-renard/worldbuilding-V14 "repo") that supports Foundry V14+.**
+
 
 This is a small module that adds a few quality of life enhancements to make it easier to build custom character sheets in the Simple Worldbuilding system.
 
